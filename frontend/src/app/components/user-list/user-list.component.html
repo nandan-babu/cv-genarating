@@ -1,0 +1,36 @@
+<div class="user-list-container">
+  <div class="header">
+    <h2>Users</h2>
+    <button (click)="router.navigate(['/add-user'])" class="btn btn-primary">Add User</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading users...</div>
+
+  <div *ngIf="!loading && users.length === 0" class="no-users">
+    No users found. <a routerLink="/add-user">Add the first user</a>
+  </div>
+
+  <div *ngIf="!loading && users.length > 0" class="table-container">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Date Added</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ formatDate(user.created_at!) }}</td>
+          <td class="actions">
+            <button (click)="editUser(user.id!)" class="btn btn-secondary">Edit</button>
+            <button (click)="generateCV(user.id!, user.name)" class="btn btn-success">Generate CV</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

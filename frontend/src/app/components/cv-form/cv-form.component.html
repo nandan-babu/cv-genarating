@@ -1,0 +1,152 @@
+<div class="form-container">
+  <h2>{{ isEditMode ? 'Edit User' : 'Add New User' }}</h2>
+
+  <form [formGroup]="cvForm" (ngSubmit)="onSubmit()">
+    <!-- Personal Information -->
+    <div class="section">
+      <h3>Personal Information</h3>
+
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input type="text" id="name" formControlName="name" class="form-control">
+        <div *ngIf="cvForm.get('name')?.invalid && cvForm.get('name')?.touched" class="error">
+          Name is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" formControlName="email" class="form-control">
+        <div *ngIf="cvForm.get('email')?.invalid && cvForm.get('email')?.touched" class="error">
+          Valid email is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone *</label>
+        <input type="tel" id="phone" formControlName="phone" class="form-control">
+        <div *ngIf="cvForm.get('phone')?.invalid && cvForm.get('phone')?.touched" class="error">
+          Phone is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="professional_summary">Professional Summary</label>
+        <textarea id="professional_summary" formControlName="professional_summary" class="form-control"
+          rows="4"></textarea>
+      </div>
+    </div>
+
+    <!-- Work Experience -->
+    <div class="section">
+      <h3>Work Experience</h3>
+      <div formArrayName="work_experience">
+        <div *ngFor="let work of work_experience.controls; let i = index" [formGroupName]="i" class="array-item">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Company *</label>
+              <input type="text" formControlName="company" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Position *</label>
+              <input type="text" formControlName="position" class="form-control">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Start Date *</label>
+              <input type="date" formControlName="start_date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>End Date *</label>
+              <input type="date" formControlName="end_date" class="form-control">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea formControlName="description" class="form-control" rows="3"></textarea>
+          </div>
+          <button type="button" (click)="removeWorkExperience(i)" class="btn btn-danger">Remove</button>
+        </div>
+      </div>
+      <button type="button" (click)="addWorkExperience()" class="btn btn-secondary">Add Work Experience</button>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <h3>Education</h3>
+      <div formArrayName="education">
+        <div *ngFor="let edu of education.controls; let i = index" [formGroupName]="i" class="array-item">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Institution *</label>
+              <input type="text" formControlName="institution" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Degree *</label>
+              <input type="text" formControlName="degree" class="form-control">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Start Date *</label>
+              <input type="date" formControlName="start_date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>End Date *</label>
+              <input type="date" formControlName="end_date" class="form-control">
+            </div>
+          </div>
+          <button type="button" (click)="removeEducation(i)" class="btn btn-danger">Remove</button>
+        </div>
+      </div>
+      <button type="button" (click)="addEducation()" class="btn btn-secondary">Add Education</button>
+    </div>
+
+    <!-- Certifications -->
+    <div class="section">
+      <h3>Certifications</h3>
+      <div formArrayName="certifications">
+        <div *ngFor="let cert of certifications.controls; let i = index" [formGroupName]="i" class="array-item">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Certification Name *</label>
+              <input type="text" formControlName="name" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Issuing Organization *</label>
+              <input type="text" formControlName="issuing_organization" class="form-control">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Issue Date *</label>
+              <input type="date" formControlName="issue_date" class="form-control">
+            </div>
+          </div>
+          <button type="button" (click)="removeCertification(i)" class="btn btn-danger">Remove</button>
+        </div>
+      </div>
+      <button type="button" (click)="addCertification()" class="btn btn-secondary">Add Certification</button>
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+      <h3>Skills</h3>
+      <div formArrayName="skills">
+        <div *ngFor="let skill of skills.controls; let i = index" class="skill-item">
+          <input type="text" [formControlName]="i" class="form-control" placeholder="Enter skill">
+          <button type="button" (click)="removeSkill(i)" class="btn btn-danger">Remove</button>
+        </div>
+      </div>
+      <button type="button" (click)="addSkill()" class="btn btn-secondary">Add Skill</button>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="!cvForm.valid" class="btn btn-primary">
+        {{ isEditMode ? 'Update' : 'Create' }} User
+      </button>
+      <button type="button" (click)="router.navigate(['/'])" class="btn btn-secondary">Cancel</button>
+    </div>
+  </form>
+</div>
